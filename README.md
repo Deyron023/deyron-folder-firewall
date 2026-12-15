@@ -1,28 +1,39 @@
+![Deyron Folder Firewall pour Windows 10 et 11 : règles réseau par exécutable, version portable et licence MIT](vitrine-firewall.svg)
+
 # Deyron Folder Firewall
 
-Petit outil libre pour gérer des règles **par chemin d’exécutable** dans le pare-feu Windows. L’interface dresse une liste des fichiers `.exe` trouvés dans un dossier choisi, puis peut créer deux règles de blocage (entrée et sortie) par chemin. L’outil ne change pas les réglages globaux du pare-feu ni ceux de l’antivirus. Aucun compte, service externe, télémétrie ou module tiers.
+**Choisis un dossier, vérifie les exécutables trouvés, puis bloque leurs connexions avec le pare-feu Windows.** L’application crée une règle entrante et une règle sortante par chemin. Tu peux ensuite retirer les règles qu’elle a créées, sans modifier Defender ni les réglages globaux du pare-feu.
 
-## Démarrer
+**[⬇ Télécharger le portable Windows](https://github.com/Deyron023/deyron-folder-firewall/releases/download/v1.0.0/Deyron-Folder-Firewall-OSS.exe)** · [Notes de version v1.0.0](https://github.com/Deyron023/deyron-folder-firewall/releases/tag/v1.0.0) · [Licence MIT](LICENSE)
 
-1. Sur Windows 10 ou 11, extrais le ZIP du code dans un dossier accessible en écriture.
-2. Double-clique sur **Lancer.cmd**. Le premier lancement compile le code avec le compilateur .NET Framework de Windows. Tu peux aussi exécuter **Construire.cmd**, puis lancer **dist\Deyron-Folder-Firewall-OSS.exe** directement.
-3. Choisis un dossier local et clique **Analyser / actualiser**. Lis les chemins affichés. Décoche **Inclure les sous-dossiers** si nécessaire.
-4. Si tu veux appliquer les règles, utilise **Mode administrateur…**, accepte la demande Windows, puis sélectionne et analyse à nouveau le dossier avant de confirmer **Bloquer l’aperçu…**. L’ajout répété des mêmes chemins ne crée pas de doublons.
+Windows 10 / 11 · Sans installation · Sans compte ni télémétrie
 
-## Annuler
+## Découvrir l’interface
 
-En mode administrateur, sélectionne ou saisis le **même chemin de dossier**, puis utilise **Retirer nos règles…**. Le dossier et ses fichiers ne doivent pas forcément encore exister. Seules les règles correspondantes attribuées à cette édition sont retirées. Les règles restent actives après fermeture de l’application et il faut les retirer explicitement. Les règles d’autres outils ou éditions restent en place.
+![Fenêtre de Deyron Folder Firewall avec la liste des exécutables détectés dans un dossier de démonstration, avant toute modification](interface-apercu.png)
 
-## Limites
+*Dossier de démonstration, avant application des règles.*
 
-- Il ne s’agit pas d’un bac à sable : une règle vise un chemin d’exécutable précis. Un nouveau fichier ou un fichier déplacé vers un autre chemin nécessite une nouvelle analyse et application. Les règles ajoutées auparavant restent jusqu’au retrait ; un autre binaire au même chemin est aussi concerné.
-- L’application ne contrôle pas les services ou les autres programmes auxquels l’exécutable délègue une connexion. Le blocage par règle peut aussi concerner le réseau local.
-- Les chemins distants et les jonctions/liens sont écartés. Un dossier inaccessible arrête l’analyse plutôt que de présenter un résultat incomplet.
-- La stratégie de l’organisation peut ignorer les règles locales, et un pare-feu désactivé n’applique pas le blocage. Le message de vérification concerne la présence des règles locales, pas la vérification effective du trafic. Voir [le fonctionnement des règles de pare-feu Windows](https://learn.microsoft.com/windows/security/operating-system-security/network-security/windows-firewall/rules).
+## Analyser, confirmer, annuler
 
-## Code et tests
+![Trois étapes : analyser les chemins, relire et confirmer, puis retirer les règles de l’outil](parcours-firewall.svg)
 
-Le code tient dans `FolderFirewall.cs`. Compilation avec les références système de Windows/.NET Framework uniquement. `Tests.cmd` compile et exécute les tests avec un magasin de règles simulé ; aucun accès administrateur nécessaire et aucune règle réelle n’est modifiée. `Tests.cmd --ui` ajoute un contrôle de démarrage de l’interface et de son aperçu. L’interopérabilité réseau réelle n’est pas validée par ces tests.
+1. **Analyser.** Choisis un dossier local et clique sur **Analyser / actualiser**. Décoche **Inclure les sous-dossiers** si tu n’en as pas besoin.
+2. **Confirmer.** Relis les chemins. Pour appliquer, passe en **Mode administrateur**, accepte la demande Windows, puis sélectionne et analyse de nouveau le dossier avant de confirmer **Bloquer l’aperçu**. Relancer le même blocage ne crée pas de doublons.
+3. **Annuler.** En mode administrateur, indique le **même chemin de dossier** et clique sur **Retirer nos règles**, même si le dossier n’existe plus. Fermer l’appli ne retire pas les règles. Celles créées par d’autres outils restent en place.
+
+## À savoir avant de bloquer
+
+- Une règle vise un **chemin précis**, pas le dossier entier. Un exécutable ajouté ou déplacé nécessite une nouvelle analyse ; un autre binaire au même chemin reste concerné.
+- Le blocage peut concerner le réseau local. Il ne couvre pas les connexions effectuées par d’autres programmes ou services pour le compte d’un exécutable.
+- Les chemins distants, liens et jonctions sont écartés. Un dossier inaccessible arrête l’analyse au lieu de présenter une liste incomplète.
+- Le pare-feu doit être actif. Une politique d’entreprise peut ignorer les règles locales. La vérification de l’appli confirme la présence des règles, pas leur effet sur le trafic. [Documentation Microsoft](https://learn.microsoft.com/windows/security/operating-system-security/network-security/windows-firewall/rules).
+
+## Code, compilation et tests
+
+Le portable n’est pas signé. Pour compiler depuis les sources, extrais le ZIP du code dans un dossier accessible en écriture, puis double-clique sur `Lancer.cmd` ou lance `Construire.cmd`. Le projet utilise le compilateur .NET Framework et les bibliothèques système de Windows. Le code est dans `FolderFirewall.cs`.
+
+`Tests.cmd` vérifie le comportement sur un magasin de règles simulé. `Tests.cmd --ui` vérifie aussi le démarrage et l’aperçu. Ces tests ne modifient aucune règle réelle et ne valident pas le blocage du trafic.
 
 [Licence MIT](LICENSE) © Deyron.
 
