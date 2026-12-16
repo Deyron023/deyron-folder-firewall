@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="742" viewBox="0 0 1080 742" role="img" aria-labelledby="titre description">
+  <title id="titre">Gérer les règles en trois étapes</title>
+  <desc id="description">Analysez le dossier et vérifiez les chemins. En mode administrateur, analysez de nouveau le dossier et confirmez le blocage. Pour l’annuler, indiquez le même chemin de dossier en mode administrateur et choisissez Retirer nos règles.</desc>
+  <defs>
+    <radialGradient id="lueur">
+      <stop stop-color="#df6379" stop-opacity=".54"/>
+      <stop offset=".46" stop-color="#9d528b" stop-opacity=".32"/>
+      <stop offset="1" stop-color="#6246a9" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="points" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.5" fill="#eedfff" opacity=".16"/>
+    </pattern>
+    <linearGradient id="trait">
+      <stop stop-color="#8378bc" stop-opacity=".65"/>
+      <stop offset="1" stop-color="#7566ac" stop-opacity=".2"/>
+    </linearGradient>
+  </defs>
+  <rect width="1080" height="742" fill="#101225"/>
+  <ellipse cx="1060" cy="-22" rx="660" ry="454" fill="url(#lueur)"/>
+  <path d="M578 0H1080V336H928Z" fill="url(#points)"/>
+  <g fill="none" stroke="#ffe2fa" stroke-width="1.8" opacity=".25">
+    <path d="M737-5Q888-2 948 121T1090 262"/>
+    <path d="M786-5Q919-3 979 112T1090 216"/>
+    <path d="M835-5Q949-2 1010 100T1090 174"/>
+  </g>
+  <g transform="translate(57 33) scale(1.42)">
+    <path fill="#ff929d" d="M3 5H16C25 5 32 10 32 18S25 31 16 31H3L8 24H16C27 24 27 12 16 12H8Z"/>
+    <path fill="#f3f5ff" d="M3 15H19L15 21H3Z"/>
+  </g>
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <text x="121" y="68" fill="#d5d3f0" font-weight="700" font-size="26" letter-spacing="3">DEYRON FOLDER FIREWALL</text>
+    <text x="57" y="154" font-size="63" font-weight="700" fill="#f7f7ff" letter-spacing="-2">Gérer les règles <tspan fill="#ff929d">en trois étapes</tspan></text>
+    <path d="M109 261V625" stroke="#675f98" stroke-width="4" stroke-dasharray="6 12" stroke-linecap="round"/>
+    <g stroke-width="3">
+      <circle cx="109" cy="267" r="48" stroke="#a795ed" fill="#23213f"/>
+      <circle cx="109" cy="447" r="48" stroke="#ff929d" fill="#352338"/>
+      <circle cx="109" cy="627" r="48" stroke="#a795ed" fill="#23213f"/>
+    </g>
+    <g font-size="40" font-weight="700" text-anchor="middle">
+      <text x="109" y="281" fill="#ded3ff">1</text>
+      <text x="109" y="461" fill="#ffabb6">2</text>
+      <text x="109" y="641" fill="#ded3ff">3</text>
+    </g>
+    <g stroke="url(#trait)" stroke-width="2">
+      <path d="M196 357H1018"/>
+      <path d="M196 537H1018"/>
+    </g>
+    <g font-size="41" font-weight="700" fill="#f7f7ff">
+      <text x="196" y="237">Vérifiez l’aperçu</text>
+      <text x="196" y="417">Confirmez le blocage</text>
+      <text x="196" y="597">Retirez les règles</text>
+    </g>
+    <g font-size="32" fill="#cfd0ed">
+      <text x="196" y="284">Analysez le dossier et relisez les chemins.</text>
+      <text x="196" y="325">Aucune règle n’est encore créée.</text>
+      <text x="196" y="464">En mode administrateur, relancez l’analyse,</text>
+      <text x="196" y="505">puis confirmez « Bloquer l’aperçu ».</text>
+      <text x="196" y="644">En mode administrateur, indiquez le même</text>
+      <text x="196" y="685">chemin et cliquez sur « Retirer nos règles ».</text>
+    </g>
+    <g stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <g transform="translate(891 210) scale(4.75)" stroke="#c8b7ff">
+        <circle cx="10.5" cy="10.5" r="7.5"/>
+        <path d="m16 16 5 5M7 10.5l2.4 2.4L14 8.3"/>
+      </g>
+      <g transform="translate(891 390) scale(4.75)" stroke="#ff929d">
+        <path d="m12 2 8.5 3.2v6.2C20.5 16 17 20 12 22c-5-2-8.5-6-8.5-10.6V5.2Z"/>
+        <path d="m8 11.9 2.9 2.9 5.3-5.8"/>
+      </g>
+      <g transform="translate(891 570) scale(4.75)" stroke="#c8b7ff">
+        <path d="M3 4v7h7M3.3 10.6A9 9 0 1 1 5 18"/>
+      </g>
+    </g>
+  </g>
+</svg>

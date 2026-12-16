@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c0e1c">
+  <meta name="referrer" content="no-referrer">
+  <title>Deyron Folder Firewall · Le pare-feu Windows par dossier</title>
+  <meta name="description" content="Contrôlez les connexions des programmes d’un dossier avec le pare-feu Windows. Outil portable et libre pour Windows 10 et 11, sous licence MIT.">
+  <link rel="canonical" href="https://deyron023.github.io/deyron-folder-firewall/">
+  <meta property="og:url" content="https://deyron023.github.io/deyron-folder-firewall/">
+  <meta property="og:title" content="Deyron Folder Firewall · Le pare-feu Windows par dossier">
+  <meta property="og:description" content="Contrôlez les connexions des programmes d’un dossier avec le pare-feu Windows. Outil portable et libre pour Windows 10 et 11, sous licence MIT.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:image" content="https://deyron023.github.io/deyron-folder-firewall/Apercu.png">
+  <meta property="og:image:alt" content="Aperçu de Deyron Folder Firewall">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="logo.svg">
+  <link rel="preload" href="nunito.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="site.js"></script>
+</head>
+<body id="haut">
+  <a class="skip" href="#contenu">Aller au contenu</a>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0">
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M6 18 18 6M6.5 6H18v11.5"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10 12 3l9 7v9a2 2 0 0 1-2 2h-4v-8H9v8H5a2 2 0 0 1-2-2Z"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6c-3-2-6-2-10-2v15q6-1 10 1 4-2 10-1V4c-4 0-7 0-10 2v14"/></symbol>
+    <symbol id="i-zoom" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5M7 10.5h7m-3.5-3.5v7"/></symbol>
+    <symbol id="i-windows" viewBox="0 0 20 20"><path stroke="none" fill="currentColor" d="M1 1h8v8H1zm10 0h8v8h-8zM1 11h8v8H1zm10 0h8v8h-8z"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.1.8-.25.8-.56v-2.22c-3.24.71-3.93-1.37-3.93-1.37-.52-1.34-1.29-1.7-1.29-1.7-1.06-.73.08-.71.08-.71 1.17.08 1.78 1.21 1.78 1.21 1.04 1.78 2.73 1.27 3.4.98.11-.75.42-1.27.76-1.56-2.59-.29-5.31-1.29-5.31-5.74 0-1.27.45-2.31 1.2-3.12-.12-.29-.52-1.47.11-3.08 0 0 .99-.31 3.21 1.2a11 11 0 0 1 5.84 0c2.22-1.51 3.2-1.2 3.2-1.2.64 1.61.24 2.79.12 3.08.75.81 1.2 1.85 1.2 3.12 0 4.46-2.73 5.44-5.33 5.73.42.36.79 1.07.79 2.16v3.22c0 .31.2.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M2 7V5a1 1 0 0 1 1-1h6l3 3h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7Zm1 3h18"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12Q12-3 22 12Q12 27 2 12ZM15.5 12a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-9-9q2 0 3 .6 M8 11l4 4 9-10"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7 M4 4v6h6"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><path d="M5 10h14v11H5z M8 10V7a4 4 0 0 1 8 0v3 M12 14v3"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2l8 3v6q0 7-8 11-8-4-8-11V5z M8 11l3 3 5-6"/></symbol>
+  </svg>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="#haut" aria-label="Deyron Folder Firewall, accueil"><img width="40" height="40" src="logo.svg" alt=""><span>Folder <b>Firewall</b></span></a>
+      <nav id="nav" aria-label="Navigation principale">
+        <a href="#fonctions">Fonctions</a>
+        <a href="#installation">Guide</a>
+        <a href="#verification">Vérification</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a class="github" href="https://github.com/Deyron023/deyron-folder-firewall" aria-label="Deyron Folder Firewall sur GitHub"><svg aria-hidden="true"><use href="#i-github"/></svg><span>GitHub</span><svg aria-hidden="true"><use href="#i-external"/></svg></a>
+      <button id="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav" hidden><svg aria-hidden="true"><use href="#i-menu"/></svg><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+  </header>
+  <main id="contenu">
+    <section class="hero" aria-labelledby="titre">
+      <div class="wrap hero-in">
+        <div class="intro">
+          <div class="platform"><svg aria-hidden="true"><use href="#i-windows"/></svg>Windows 10 / 11<span></span>Version 1.0.0</div>
+          <h1 id="titre">Vos règles<br>réseau,<br><em>par dossier.</em></h1>
+          <p>Choisissez un dossier, vérifiez les programmes détectés et bloquez leurs connexions avec le pare-feu Windows. Vous pouvez ensuite retirer vos règles.</p>
+          <div class="actions">
+            <a class="btn primary" href="https://github.com/Deyron023/deyron-folder-firewall/releases/download/v1.0.0/Deyron-Folder-Firewall-OSS.exe" aria-describedby="requis"><svg aria-hidden="true"><use href="#i-download"/></svg>Télécharger l’EXE</a>
+            <a class="btn secondary" href="#installation">Voir le guide</a>
+          </div>
+          <div class="fine" id="requis">Portable <span>·</span> EXE non signé <span>·</span> Licence MIT</div>
+          <div class="fine file-info">EXE · 32,3 ko <span>·</span> <a href="#verification">Vérifier le fichier<svg aria-hidden="true"><use href="#i-external"/></svg></a></div>
+        </div>
+        <figure id="apercu" aria-label="Galerie de Deyron Folder Firewall">
+          <div class="aurora" aria-hidden="true">
+            <svg viewBox="0 0 1120 780" preserveAspectRatio="none" fill="none">
+              <defs>
+                <linearGradient id="lilas" x2="95%" y2="22%">
+                  <stop stop-color="#b5a2ff" stop-opacity="0"/><stop offset=".4" stop-color="#b9a2ff"/><stop offset="1" stop-color="#866bf0" stop-opacity=".08"/>
+                </linearGradient>
+                <linearGradient id="corail">
+                  <stop stop-color="#ff9399" stop-opacity="0"/><stop offset=".64" stop-color="#ff7485"/><stop offset="1" stop-color="#ed7289" stop-opacity=".15"/>
+                </linearGradient>
+                <path id="glint" fill="currentColor" d="M0-12C1-3 3-1 11 0 3 1 1 3 0 12-1 3-3 1-11 0-3-1-1-3 0-12"/>
+              </defs>
+              <g id="waves" stroke-width="1"></g>
+              <g color="#cfbaff"><use href="#glint" transform="translate(203 125) scale(.88)"/><use href="#glint" transform="translate(236 109) scale(.37)"/><use href="#glint" transform="translate(899 86) scale(.55)"/></g>
+              <g color="#ffd4c0"><use href="#glint" transform="translate(976 531) scale(1.05)"/><use href="#glint" transform="translate(996 561) scale(.46)"/><use href="#glint" transform="translate(160 568) scale(.54)"/></g>
+            </svg>
+          </div>
+          <a id="zoom" class="screen" href="Interface.png" aria-label="Agrandir la capture de Deyron Folder Firewall">
+            <img id="shot" src="Interface.png" width="904" height="621" fetchpriority="high" alt="Fenêtre de Folder Firewall affichant trois programmes de démonstration avant toute modification.">
+          </a>
+          <figcaption>
+            <div class="views" aria-label="Choisir la vue">
+              <a href="Interface.png" data-view data-alt="Fenêtre de Folder Firewall affichant trois programmes de démonstration avant toute modification." aria-current="true"><svg aria-hidden="true"><use href="#i-home"/></svg>Interface</a>
+              <a href="Regles.svg" data-view data-alt="Deux règles de blocage en entrée et en sortie pour le chemin d’un exécutable."><svg aria-hidden="true"><use href="#i-shield"/></svg>Règles</a>
+              <a href="Guide.svg" data-view data-alt="Aperçu des chemins, confirmation en mode administrateur et retrait des règles."><svg aria-hidden="true"><use href="#i-book"/></svg>Étapes</a>
+            </div>
+            <a id="expand" href="Interface.png" title="Agrandir" aria-label="Agrandir la vue"><svg aria-hidden="true"><use href="#i-expand"/></svg></a>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="wrap catalog" id="fonctions" aria-labelledby="tit-apps">
+      <h2 id="tit-apps">Ce que fait Folder Firewall</h2>
+      <p class="lead">L’analyse affiche les fichiers détectés. Vous décidez ensuite si vous souhaitez créer des règles.</p>
+
+      <ul class="apps" role="list">
+        <li style="--ink:#ff9399"><article class="app">
+          <span class="monogram"><svg aria-hidden="true"><use href="#i-folder"/></svg></span>
+          <div><h3>Dossier au choix</h3><p>Sélectionnez un dossier local et choisissez si l’analyse doit inclure ses sous-dossiers.</p></div>
+        </article></li>
+        <li style="--ink:#b9a2ff"><article class="app">
+          <span class="monogram"><svg aria-hidden="true"><use href="#i-eye"/></svg></span>
+          <div><h3>Aperçu des programmes</h3><p>Vérifiez les chemins des fichiers .exe détectés avant de modifier le pare-feu Windows.</p></div>
+        </article></li>
+        <li style="--ink:#ffbf83"><article class="app">
+          <span class="monogram"><svg aria-hidden="true"><use href="#i-lock"/></svg></span>
+          <div><h3>Entrée et sortie</h3><p>Pour chaque chemin confirmé, l’outil crée une règle de blocage en entrée et une autre en sortie.</p></div>
+        </article></li>
+        <li style="--ink:#7fd9c1"><article class="app">
+          <span class="monogram"><svg aria-hidden="true"><use href="#i-check"/></svg></span>
+          <div><h3>Sans doublons</h3><p>Vous pouvez répéter le même blocage sans créer de règles en double dans le pare-feu.</p></div>
+        </article></li>
+        <li style="--ink:#90c1ff"><article class="app">
+          <span class="monogram"><svg aria-hidden="true"><use href="#i-shield"/></svg></span>
+          <div><h3>Réglages préservés</h3><p>L’application laisse Defender et les réglages globaux du pare-feu Windows inchangés.</p></div>
+        </article></li>
+        <li style="--ink:#ebacd9"><article class="app">
+          <span class="monogram"><svg aria-hidden="true"><use href="#i-undo"/></svg></span>
+          <div><h3>Retrait ciblé</h3><p>Retirez les règles créées par l’application pour un dossier, même si vous l’avez supprimé.</p></div>
+        </article></li>
+      </ul>
+
+      <div class="pack">
+        <div><svg aria-hidden="true"><use href="#i-book"/></svg><div><h3>Un programme a changé de dossier ?</h3><p>Une règle vise un chemin précis. Analysez de nouveau le dossier après un ajout ou un déplacement.</p></div></div>
+        <a class="btn secondary" href="#portee">Portée des règles<svg aria-hidden="true"><use href="#i-external"/></svg></a>
+      </div>
+    </section>
+    <section id="installation" aria-labelledby="guide-title">
+      <div class="wrap steps">
+        <div class="setup">
+          <a id="setup" href="Guide.svg" aria-label="Agrandir le guide">
+            <img src="Guide.svg" loading="lazy" alt="Aperçu des chemins, confirmation en mode administrateur et retrait des règles." width="1080" height="742">
+            <span><svg aria-hidden="true"><use href="#i-expand"/></svg></span>
+          </a>
+        </div>
+        <div class="guide">
+          <h2 id="guide-title">Du premier aperçu au retrait</h2>
+          <ol>
+            <li><h3>Vérifiez les programmes détectés</h3><p>Ouvrez le fichier portable après avoir <a href="#verification">vérifié son empreinte</a>. Choisissez un dossier local et décochez <strong>Inclure les sous-dossiers</strong> si nécessaire. Cliquez sur <strong>Analyser / actualiser</strong>, puis relisez les chemins des fichiers <code>.exe</code>. Vous pouvez vous arrêter ici sans créer de règle.</p></li>
+            <li><h3>Confirmez le blocage</h3><p>Passez en <strong>Mode administrateur</strong> et acceptez la demande de Windows. Sélectionnez de nouveau le dossier et relancez l’analyse. Vérifiez la liste, cliquez sur <strong>Bloquer l’aperçu</strong> et confirmez.</p></li>
+            <li><h3>Annulez le blocage</h3><p>En mode administrateur, indiquez le <strong>même chemin de dossier</strong>, même si le dossier n’existe plus. Cliquez sur <strong>Retirer nos règles</strong>. Les règles créées par les autres outils restent en place.</p></li>
+          </ol>
+          <div class="resources">
+            <a href="https://github.com/Deyron023/deyron-folder-firewall/releases/download/v1.0.0/Deyron-Folder-Firewall-OSS.exe"><svg aria-hidden="true"><use href="#i-download"/></svg>Télécharger l’EXE</a>
+            <a href="https://github.com/Deyron023/deyron-folder-firewall/releases/tag/v1.0.0"><svg aria-hidden="true"><use href="#i-book"/></svg>Notes de version</a>
+          </div>
+          <p class="disclaimer">L’EXE est non signé. Windows peut afficher un avertissement. Les droits administrateur sont nécessaires pour appliquer et retirer les règles. Elles restent actives après la fermeture.</p>
+        </div>
+      </div>
+    </section>
+    <section class="wrap faq" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Questions fréquentes</h2>
+      <div>
+        <details id="verification">
+          <summary>Comment vérifier le fichier téléchargé ?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary>
+          <p>Cet exécutable n’est pas signé. Windows peut afficher un avertissement. Retrouvez <code>Deyron-Folder-Firewall-OSS.exe</code> sur la <a href="https://github.com/Deyron023/deyron-folder-firewall/releases/tag/v1.0.0">fiche de la version 1.0.0</a>. Sous Windows, ouvrez PowerShell dans le dossier du fichier puis lancez cette commande.</p>
+          <pre><code>Get-FileHash .\Deyron-Folder-Firewall-OSS.exe -Algorithm SHA256</code></pre>
+          <p>Comparez les 64 caractères de la valeur <strong>Hash</strong> à l’empreinte SHA-256 publiée pour ce fichier, sans tenir compte des majuscules.</p>
+          <pre><code id="digest">7AFB7F99F6A0EB1D8840CC2C5C6B85BAD80AF6BDF0756C05E77DA2F5C0CC0FA3</code></pre>
+          <button class="copy" id="copy" hidden>Copier l’empreinte</button><span id="feedback" role="status"></span>
+          <p>Si les valeurs diffèrent, n’ouvrez pas le fichier. Une empreinte identique permet de contrôler le fichier téléchargé sans garantir l’identité de son éditeur.</p>
+        </details>
+        <details id="portee"><summary>Quels programmes sont concernés ?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Chaque règle vise un chemin précis. Si vous ajoutez ou déplacez un programme, relancez l’analyse et appliquez les règles pour le nouveau chemin. Un autre programme placé à l’ancien emplacement reste soumis aux règles existantes. Le blocage peut concerner le réseau local. Il ne couvre pas les connexions effectuées par d’autres programmes ou services pour le compte de l’exécutable.</p></details>
+        <details id="question-2"><summary>Que se passe-t-il si je ferme l’application ?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Les règles restent actives après la fermeture. Pour les retirer, rouvrez l’application en mode administrateur, indiquez le chemin du dossier d’origine et cliquez sur <strong>Retirer nos règles</strong>.</p></details>
+        <details id="question-3"><summary>Quand faut-il les droits administrateur ?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Vous pouvez commencer par consulter l’aperçu. Les droits administrateur sont nécessaires pour appliquer ou retirer des règles. Si un dossier est inaccessible, l’analyse s’interrompt pour éviter une liste incomplète. Les chemins distants, les liens et les jonctions sont exclus.</p></details>
+        <details id="question-4"><summary>Comment savoir si le blocage est effectif ?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>L’application vérifie la présence des règles. Le pare-feu doit être actif et une stratégie d’entreprise peut ignorer les règles locales. Les tests ont porté sur des règles simulées et sur le démarrage de l’interface. <strong>L’effet sur le trafic réel n’a pas été testé.</strong></p></details>
+        <details id="question-5"><summary>Le code source est-il disponible ?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Oui. Deyron Folder Firewall est publié sous licence <strong>MIT</strong>. Le code se trouve dans <a href="https://github.com/Deyron023/deyron-folder-firewall/blob/main/FolderFirewall.cs"><code>FolderFirewall.cs</code></a>. Le guide du dépôt explique comment compiler l’application et lancer les tests.</p></details>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <a class="brand" href="#haut" aria-label="Deyron Folder Firewall, accueil"><img width="40" height="40" src="logo.svg" alt=""><span>Folder <b>Firewall</b></span></a>
+      <div class="links">
+        <a href="https://github.com/Deyron023/deyron-folder-firewall/releases/tag/v1.0.0">Version 1.0.0</a>
+        <a href="https://github.com/Deyron023/deyron-folder-firewall">GitHub<svg aria-hidden="true"><use href="#i-external"/></svg></a>
+        <a href="#haut">Haut de page<svg aria-hidden="true"><use href="#i-up"/></svg></a>
+      </div>
+      <p>Deyron Folder Firewall est un projet de Deyron distribué sous licence MIT. Utilisez le pare-feu Windows sur un PC que vous administrez.</p>
+    </div>
+  </footer>
+  <dialog id="viewer" aria-labelledby="caption">
+    <div class="toolbar">
+      <button id="prev" aria-label="Vue précédente"><svg aria-hidden="true"><use href="#i-next"/></svg></button>
+      <strong id="caption" aria-live="polite"></strong>
+      <button id="next" aria-label="Vue suivante"><svg aria-hidden="true"><use href="#i-next"/></svg></button>
+      <button id="size" aria-label="Zoomer" title="Zoomer" aria-pressed="false"><svg aria-hidden="true"><use href="#i-zoom"/></svg></button>
+      <button id="close" aria-label="Fermer" autofocus><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <div class="canvas" tabindex="0" role="region" aria-label="Image agrandie"><img id="full" alt=""></div>
+  </dialog>
+</body>
+</html>

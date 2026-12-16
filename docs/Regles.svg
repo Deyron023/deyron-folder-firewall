@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="742" viewBox="0 0 1080 742" role="img" aria-labelledby="titre description">
+  <title id="titre">Un chemin, deux règles</title>
+  <desc id="description">Le logiciel propose deux règles de blocage pour le chemin C:\Démo\Lecteur.exe. La règle d’entrée concerne les connexions du réseau vers le programme. Celle de sortie concerne les connexions du programme vers le réseau. Un changement de chemin nécessite une nouvelle analyse.</desc>
+  <defs>
+    <radialGradient id="lueur">
+      <stop stop-color="#df6379" stop-opacity=".54"/>
+      <stop offset=".46" stop-color="#9d528b" stop-opacity=".32"/>
+      <stop offset="1" stop-color="#6246a9" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="points" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.5" fill="#eedfff" opacity=".16"/>
+    </pattern>
+    <linearGradient id="trait">
+      <stop stop-color="#8378bc" stop-opacity=".65"/>
+      <stop offset="1" stop-color="#7566ac" stop-opacity=".2"/>
+    </linearGradient>
+  </defs>
+  <rect width="1080" height="742" fill="#101225"/>
+  <ellipse cx="1060" cy="-22" rx="660" ry="454" fill="url(#lueur)"/>
+  <path d="M578 0H1080V336H928Z" fill="url(#points)"/>
+  <g fill="none" stroke="#ffe2fa" stroke-width="1.8" opacity=".25">
+    <path d="M737-5Q888-2 948 121T1090 262"/>
+    <path d="M786-5Q919-3 979 112T1090 216"/>
+    <path d="M835-5Q949-2 1010 100T1090 174"/>
+  </g>
+  <g transform="translate(57 33) scale(1.42)">
+    <path fill="#ff929d" d="M3 5H16C25 5 32 10 32 18S25 31 16 31H3L8 24H16C27 24 27 12 16 12H8Z"/>
+    <path fill="#f3f5ff" d="M3 15H19L15 21H3Z"/>
+  </g>
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <text x="121" y="68" fill="#d5d3f0" font-weight="700" font-size="26" letter-spacing="3">DEYRON FOLDER FIREWALL</text>
+    <text x="57" y="154" fill="#f7f7ff" font-weight="700" font-size="70" letter-spacing="-2">Un chemin, <tspan fill="#ff929d">deux règles</tspan></text>
+    <g transform="translate(57 187) scale(1.85)" stroke="#cab9ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <path d="M3 18V6a2 2 0 0 1 2-2h5l3 3h6a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2ZM3 10h18"/>
+    </g>
+    <text x="121" y="221" font-size="35" font-weight="600" fill="#d8d0fc">C:\Démo\Lecteur.exe</text>
+    <g text-anchor="middle" font-weight="700" font-size="36">
+      <circle cx="184" cy="391" r="92" fill="#222444" stroke="#4d477e" stroke-width="2"/>
+      <circle cx="896" cy="391" r="92" fill="#322339" stroke="#704052" stroke-width="2"/>
+      <g transform="translate(116.8 323.8) scale(5.6)" stroke="#cdbaff" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round">
+        <circle cx="12" cy="12" r="10"/>
+        <ellipse cx="12" cy="12" rx="4.3" ry="10"/>
+        <path d="M2.8 8.3h18.4M2.8 15.7h18.4"/>
+      </g>
+      <g transform="translate(828.8 323.8) scale(5.6)" stroke="#ff9aa6" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round">
+        <rect x="2" y="3" width="20" height="18" rx="2.5"/>
+        <path d="M2 8h20M5.2 5.5h.2M8.2 5.5h.2"/>
+        <path d="M10 11.6v5.8l5-2.9Z" fill="#ff9aa6" stroke-width="1"/>
+      </g>
+      <text x="184" y="538" fill="#f6f7ff">Réseau</text>
+      <text x="896" y="538" fill="#f6f7ff">Lecteur.exe</text>
+      <text x="540" y="296" fill="#ff9ca8">Entrée</text>
+      <text x="540" y="515" fill="#cab9ff">Sortie</text>
+    </g>
+    <g fill="none" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+      <g stroke="#ff929d">
+        <path d="M316 343H492M588 343H764M740 319l24 24-24 24"/>
+        <circle cx="540" cy="343" r="27"/>
+        <path d="M521 362l38-38"/>
+      </g>
+      <g stroke="#c5afff">
+        <path d="M764 439H588M492 439H316M340 415l-24 24 24 24"/>
+        <circle cx="540" cy="439" r="27"/>
+        <path d="M521 458l38-38"/>
+      </g>
+    </g>
+    <path d="M62 581H1018" stroke="url(#trait)" stroke-width="2"/>
+    <g transform="translate(57 622) scale(2.55)" fill="none" stroke="#cab9ff" stroke-width="1.8" stroke-linecap="round">
+      <circle cx="12" cy="12" r="9.5"/>
+      <path d="M12 11.5v5M12 7.6v.1"/>
+    </g>
+    <text x="141" y="643" font-size="34" font-weight="700" fill="#f7f7ff">Les règles de blocage visent ce chemin précis.</text>
+    <text x="141" y="689" font-size="32" fill="#cacbea">Si vous déplacez le fichier, relancez l’analyse.</text>
+  </g>
+</svg>
