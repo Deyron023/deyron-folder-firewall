@@ -1,10 +1,10 @@
-[![Deyron Folder Firewall pour Windows 10 et 11, gestion des règles du pare-feu par programme](Apercu.png)](interface-apercu.png)
+[![Deyron Folder Firewall pour Windows 10 et 11, gestion des règles du pare-feu par programme](Apercu.png)](https://deyron023.github.io/deyron-folder-firewall/)
 
 # Deyron Folder Firewall
 
 **Vérifiez les programmes d’un dossier avant de bloquer leurs connexions.** Deyron Folder Firewall crée une règle entrante et une règle sortante pour chaque chemin d’exécutable. Vous pouvez retirer ces règles à tout moment. L’application laisse Defender et les réglages globaux du pare-feu Windows inchangés.
 
-**[Télécharger Deyron Folder Firewall pour Windows](https://github.com/Deyron023/deyron-folder-firewall/releases/download/v1.0.0/Deyron-Folder-Firewall-OSS.exe)** · [Notes de version et empreinte SHA-256](https://github.com/Deyron023/deyron-folder-firewall/releases/tag/v1.0.0) · [Licence MIT](LICENSE)
+**[Télécharger Deyron Folder Firewall pour Windows](https://github.com/Deyron023/deyron-folder-firewall/releases/download/v1.0.0/Deyron-Folder-Firewall-OSS.exe)** · [Site et guide](https://deyron023.github.io/deyron-folder-firewall/) · [Notes de version et empreinte SHA-256](https://github.com/Deyron023/deyron-folder-firewall/releases/tag/v1.0.0) · [Licence MIT](LICENSE)
 
 Windows 10 ou 11 · Version portable 1.0.0 · Sans installation, compte ni télémétrie
 
